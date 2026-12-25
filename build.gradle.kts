@@ -1,0 +1,56 @@
+plugins {
+    id("java-library")
+    alias(libs.plugins.paperweight.userdev)
+    alias(libs.plugins.shadow)
+    alias(libs.plugins.run.paper)
+    alias(libs.plugins.resource.factory.paper)
+}
+
+repositories {
+    mavenCentral()
+    maven("https://papermc.io/repo/repository/maven-public/")
+    maven("https://repo.fancyinnovations.com/releases")
+    maven("https://repo.extendedclip.com/releases/")
+}
+
+dependencies {
+    paperweight.paperDevBundle(libs.versions.paper.api.get())
+    implementation(libs.configme)
+
+    compileOnly(libs.fancynpcs)
+    compileOnly(libs.fancyholograms)
+    compileOnly(libs.placeholderapi)
+}
+
+paperPluginYaml {
+    name = "VillageDevelopment"
+    main = "com.github.peroxide486.villagedevelopment.VillageDevelopment"
+    bootstrapper = "com.github.peroxide486.villagedevelopment.VillageDevelopmentBootstrap"
+    loader = "com.github.peroxide486.villagedevelopment.VillageDevelopmentLoader"
+    apiVersion = "26.3"
+    dependencies {
+        server("FancyNpcs", required = true)
+        server("FancyHolograms", required = true)
+        server("PlaceholderAPI", required = false)
+    }
+
+    authors.addAll("peroxide486")
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+tasks {
+    build {
+        dependsOn(shadowJar)
+    }
+
+    runServer {
+        minecraftVersion(libs.versions.minecraft.get())
+        jvmArgs("-Xms2G", "-Xmx2G", "-Dcom.mojang.eula.agree=true")
+        downloadPlugins {
+            modrinth("fancynpcs", "2.12.1")
+        }
+    }
+}

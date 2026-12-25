@@ -1,0 +1,27 @@
+[versions]
+paper-api = "26.3.build.+"
+minecraft = "26.3"
+
+paperweight-userdev = "2.0.0-beta.24"
+shadow = "9.6.1"
+run-task = "3.2.0"
+resource-factory = "1.5.0"
+
+configme = "1.4.1"
+
+fancynpcs = "2.11.0"
+fancyholograms = "2.10.0"
+placeholderapi = "2.12.3"
+
+[libraries]
+configme = { module = "ch.jalu:configme", version.ref = "configme"}
+
+fancynpcs = { module = "de.oliver:FancyNpcs", version.ref = "fancynpcs" }
+fancyholograms = { module = "de.oliver:FancyHolograms", version.ref = "fancyholograms" }
+placeholderapi = { module = "me.clip:placeholderapi", version.ref = "placeholderapi"}
+
+[plugins]
+paperweight-userdev = { id = "io.papermc.paperweight.userdev", version.ref = "paperweight-userdev" }
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "run-task" }
+resource-factory-paper = { id = "xyz.jpenilla.resource-factory-paper-convention", version.ref = "resource-factory" }
