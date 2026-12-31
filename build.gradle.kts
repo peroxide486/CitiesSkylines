@@ -1,3 +1,5 @@
+import xyz.jpenilla.resourcefactory.paper.PaperPluginYaml
+
 plugins {
     id("java-library")
     alias(libs.plugins.paperweight.userdev)
@@ -29,7 +31,7 @@ paperPluginYaml {
     loader = "com.github.peroxide486.citiesskylines.CitiesSkylinesLoader"
     apiVersion = "26.3"
     dependencies {
-        server("FancyNpcs", required = true)
+        server("FancyNpcs", load = PaperPluginYaml.Load.BEFORE, required = true)
         //server("FancyHolograms", required = false)
         server("PlaceholderAPI", required = false)
     }

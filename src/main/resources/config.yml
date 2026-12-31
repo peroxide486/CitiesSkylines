@@ -1,0 +1,41 @@
+# CitiesSkylines 配置。数值越小不代表越好：路径参数同时决定主线程采样成本和村民响应速度。
+city:
+  # 单城领地上限。上游用城市等级解锁区块，本版还没有等级系统，先用固定上限保证单城不会无限扩张。
+  max-chunks: 64
+  # 默认只有市长在线才激活城市（对齐上游的 ACTIVE/SLEEPING 门禁）。设为 false 可让无人值守的测试/展示服继续模拟。
+  require-mayor-online: true
+
+path:
+  # 超过这个距离不再规划逐步路线，直接归位；上游同样为远距移动保留传送兜底。
+  teleport-distance: 48.0
+  # 每 tick 沿路线前进的方块数。0.22 约等于原版步行速度。
+  speed: 0.22
+  # 同时存在的路线（排队搜索 + 正在移动）上限，限制主线程和后台线程的压力。
+  max-active: 32
+  # 单次 A* 最多扩展的节点数，防止封闭空间把后台任务拖成无底洞。
+  max-expansions: 12000
+  # 后台寻路线程数；搜索只读不可变快照，不访问 Bukkit 对象。
+  threads: 1
+  # 采样走廊时在起终点外包出的水平与垂直余量。
+  horizontal-padding: 6
+  vertical-padding: 3
+  # 单次快照最多采样的方块数，超过时不做逐格搜索，改走可回退的传送路径。
+  max-volume: 180000
+
+work:
+  # 每隔多少 tick 决定一次“去上班 / 回家”，不用每 tick 扫描居民。
+  schedule-interval-ticks: 10
+  # 在职农民每隔多少 tick 尝试收获一株成熟作物。
+  action-interval-ticks: 20
+  # 原版昼夜时间。默认 0-13000 工作，其余时间回家；两端相同视为全天工作。
+  day-start: 0
+  day-end: 13000
+  # 居民距离岗位/住宅中心多少格以内算到达。
+  reach: 2.5
+  # 新建农田 POI 未指定半径时使用它，登记半径不得超过 max-radius。
+  default-farm-radius: 4
+  max-farm-radius: 8
+
+persistence:
+  # 移动位置和收获计数按此周期自动落盘；雇佣、解雇、建城、扩地、登记 POI 仍立即保存。
+  autosave-ticks: 6000
