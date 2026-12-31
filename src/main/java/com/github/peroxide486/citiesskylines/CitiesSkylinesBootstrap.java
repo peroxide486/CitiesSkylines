@@ -1,9 +1,9 @@
-package com.github.peroxide486.villagedevelopment;
+package com.github.peroxide486.citiesskylines;
 
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.bootstrap.PluginBootstrap;
 
-class VillageDevelopmentBootstrap implements PluginBootstrap {
+class CitiesSkylinesBootstrap implements PluginBootstrap {
 
     @Override
     public void bootstrap(final BootstrapContext context) {

@@ -1,1 +1,1 @@
-rootProject.name = "VillageDevelopment"
+rootProject.name = "CitiesSkylines"
